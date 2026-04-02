@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.happysocialmarketing.co.uk)",
+      "Bash(find /c/python/happysocialmarketing -type f \\\\\\(-name *.html -o -name *.htm -o -name *.md \\\\\\))"
+    ]
+  }
+}

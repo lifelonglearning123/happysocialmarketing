@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Social Marketing | Social Media That Works</title>
+    <meta name="description" content="Done-for-you social media marketing. Meta ads, email campaigns, and social content that drives real results for your business.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --yellow:      #FFE033;
+            --yellow-dark: #F5D000;
+            --black:       #0F0F0F;
+            --black-soft:  #1A1A1A;
+            --white:       #FFFFFF;
+            --gray:        #F4F3EE;
+            --gray-mid:    #E5E4DE;
+            --muted:       #777770;
+            --font-display:'Bricolage Grotesque', sans-serif;
+            --font-body:   'DM Sans', sans-serif;
+            --radius:      18px;
+            --radius-sm:   10px;
+            --ease:        cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--black);
+            background: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; }
+
+        /* ────────────────────────────────────
+           NAV
+        ──────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.4rem 5%;
+            transition: background 0.4s var(--ease), padding 0.4s var(--ease), box-shadow 0.4s var(--ease);
+        }
+        nav.scrolled {
+            background: var(--black);
+            padding: 0.9rem 5%;
+            box-shadow: 0 4px 40px rgba(0,0,0,0.35);
+        }
+        .nav-logo img { height: 46px; width: auto; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.25rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: color 0.25s;
+        }
+        .nav-links a:hover { color: var(--yellow); }
+        .nav-cta {
+            background: var(--yellow) !important;
+            color: var(--black) !important;
+            padding: 0.55rem 1.4rem;
+            border-radius: 100px;
+            font-weight: 700 !important;
+            font-size: 0.85rem !important;
+            transition: transform 0.25s, box-shadow 0.25s !important;
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(255,224,51,0.45);
+            color: var(--black) !important;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+            z-index: 201;
+        }
+        .hamburger span {
+            display: block;
+            width: 24px; height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--black);
+            z-index: 199;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a {
+            color: var(--white);
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 8vw, 3rem);
+            font-weight: 800;
+            transition: color 0.2s;
+        }
+        .mobile-menu a:hover { color: var(--yellow); }
+
+        /* ────────────────────────────────────
+           HERO
+        ──────────────────────────────────── */
+        #hero {
+            background: var(--black);
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 7rem 5% 5rem;
+            gap: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, rgba(255,224,51,0.07) 1px, transparent 1px);
+            background-size: 44px 44px;
+            pointer-events: none;
+        }
+        .hero-bg-glow {
+            position: absolute;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(255,224,51,0.08) 0%, transparent 65%);
+            top: -200px; right: -100px;
+            pointer-events: none;
+        }
+
+        .hero-content { position: relative; z-index: 2; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,224,51,0.1);
+            border: 1px solid rgba(255,224,51,0.22);
+            color: var(--yellow);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            margin-bottom: 1.75rem;
+            animation: fadeSlideDown 0.8s var(--ease) both;
+        }
+        .hero-badge-dot {
+            width: 6px; height: 6px;
+            background: var(--yellow);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%       { opacity: 0.4; transform: scale(1.5); }
+        }
+
+        .hero-heading {
+            font-family: var(--font-display);
+            font-size: clamp(2.6rem, 5vw, 4.4rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.5rem;
+            animation: fadeSlideDown 0.9s var(--ease) 0.1s both;
+        }
+        .hero-heading em {
+            font-style: normal;
+            color: var(--yellow);
+        }
+
+        .hero-sub {
+            color: rgba(255,255,255,0.55);
+            font-size: 1.05rem;
+            line-height: 1.75;
+            font-weight: 300;
+            max-width: 490px;
+            margin-bottom: 2.5rem;
+            animation: fadeSlideDown 0.9s var(--ease) 0.2s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeSlideDown 0.9s var(--ease) 0.3s both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--yellow);
+            color: var(--black);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 0.9rem 2rem;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(255,224,51,0.45);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: rgba(255,255,255,0.8);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.9rem 2rem;
+            border-radius: 100px;
+            border: 1px solid rgba(255,255,255,0.25);
+            transition: border-color 0.25s, background 0.25s, color 0.25s;
+        }
+        .btn-outline:hover {
+            border-color: var(--yellow);
+            color: var(--yellow);
+            background: rgba(255,224,51,0.07);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            animation: fadeSlideDown 0.9s var(--ease) 0.4s both;
+        }
+        .hero-stat-num {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--yellow);
+            line-height: 1;
+            margin-bottom: 0.2rem;
+        }
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.45);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        /* Hero visual */
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 1.2s var(--ease) 0.2s both;
+        }
+        .hero-logo-ring {
+            position: relative;
+            width: min(400px, 90%);
+            aspect-ratio: 1;
+        }
+        .hero-logo-ring::before {
+            content: '';
+            position: absolute;
+            inset: -30px;
+            background: radial-gradient(circle, rgba(255,224,51,0.18) 0%, transparent 68%);
+            border-radius: 50%;
+            animation: glowPulse 4s ease-in-out infinite alternate;
+        }
+        .hero-logo-ring::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,224,51,0.15);
+            animation: rotateSlow 25s linear infinite;
+            background: conic-gradient(from 0deg, rgba(255,224,51,0.2), transparent 30%, transparent 70%, rgba(255,224,51,0.1));
+        }
+        .hero-logo-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: relative;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 24px 48px rgba(255,224,51,0.3));
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-16px); }
+        }
+        @keyframes glowPulse {
+            from { opacity: 0.5; transform: scale(0.9); }
+            to   { opacity: 1;   transform: scale(1.1); }
+        }
+        @keyframes rotateSlow { to { transform: rotate(360deg); } }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ────────────────────────────────────
+           ABOUT
+        ──────────────────────────────────── */
+        #about {
+            background: var(--white);
+            padding: 8rem 5%;
+        }
+        .about-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 5fr 6fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        /* Image */
+        .about-img-wrap { position: relative; }
+        .about-img-frame {
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            position: relative;
+        }
+        .about-img-frame img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+        .about-img-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, transparent 55%, rgba(255,224,51,0.25) 100%);
+            pointer-events: none;
+        }
+        .about-blob {
+            position: absolute;
+            width: 220px; height: 220px;
+            background: var(--yellow);
+            border-radius: 50%;
+            bottom: -45px; right: -45px;
+            z-index: -1;
+        }
+
+        /* Content */
+        .chip {
+            display: inline-block;
+            background: var(--gray);
+            color: var(--black);
+            font-size: 0.73rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.35rem 0.9rem;
+            border-radius: 100px;
+            margin-bottom: 1.25rem;
+        }
+        .section-h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3.8vw, 2.9rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.022em;
+            margin-bottom: 1.25rem;
+        }
+        .section-h2 em { font-style: normal; color: var(--yellow-dark); }
+        .body-text {
+            color: var(--muted);
+            font-size: 0.97rem;
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .check-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 1.75rem;
+        }
+        .check-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.93rem;
+            font-weight: 500;
+        }
+        .check-list li::before {
+            content: '✓';
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            background: var(--yellow);
+            color: var(--black);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 22px;
+            font-size: 0.65rem;
+            font-weight: 900;
+        }
+
+        /* ────────────────────────────────────
+           SERVICES
+        ──────────────────────────────────── */
+        #services {
+            background: var(--gray);
+            padding: 8rem 5%;
+        }
+        .sec-header {
+            text-align: center;
+            max-width: 580px;
+            margin: 0 auto 4rem;
+        }
+        .sec-tag {
+            display: inline-block;
+            background: var(--yellow);
+            color: var(--black);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.35rem 0.9rem;
+            border-radius: 100px;
+            margin-bottom: 1.1rem;
+        }
+        .sec-h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.022em;
+            margin-bottom: 0.9rem;
+        }
+        .sec-sub {
+            color: var(--muted);
+            font-size: 0.97rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .svc-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        }
+        .svc-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--yellow);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s var(--ease);
+        }
+        .svc-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.1);
+        }
+        .svc-card:hover::after { transform: scaleX(1); }
+        .svc-icon {
+            width: 60px; height: 60px;
+            background: var(--gray);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            transition: background 0.3s;
+        }
+        .svc-card:hover .svc-icon { background: var(--yellow); }
+        .svc-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            letter-spacing: -0.01em;
+        }
+        .svc-desc {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.75;
+            font-weight: 300;
+            margin-bottom: 1.25rem;
+        }
+        .svc-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .svc-features li {
+            font-size: 0.855rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+        .svc-features li::before {
+            content: '→';
+            color: var(--yellow-dark);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* ────────────────────────────────────
+           PRICING
+        ──────────────────────────────────── */
+        #pricing {
+            background: var(--white);
+            padding: 8rem 5%;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: start;
+        }
+        .pricing-grid-bottom {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 740px;
+            margin: 1.5rem auto 0;
+            align-items: start;
+        }
+        .price-card {
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            border: 2px solid var(--gray-mid);
+            position: relative;
+            transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        }
+        .price-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+        }
+        .price-card.featured {
+            background: var(--black);
+            border-color: var(--black);
+            color: var(--white);
+            transform: scale(1.05);
+            z-index: 1;
+        }
+        .price-card.featured:hover {
+            transform: scale(1.05) translateY(-6px);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+        }
+        .price-badge {
+            position: absolute;
+            top: -14px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--yellow);
+            color: var(--black);
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 1.1rem;
+            border-radius: 100px;
+            white-space: nowrap;
+        }
+        .price-tier {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: 0.6rem;
+        }
+        .price-card.featured .price-tier { color: rgba(255,255,255,0.45); }
+        .price-name {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.2rem;
+            margin-bottom: 0.35rem;
+        }
+        .price-sym {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .price-card.featured .price-sym { color: rgba(255,255,255,0.5); }
+        .price-num {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+        .price-period {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 0.75rem;
+        }
+        .price-card.featured .price-period { color: rgba(255,255,255,0.45); }
+        .price-desc {
+            font-size: 0.875rem;
+            color: var(--muted);
+            line-height: 1.65;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+        .price-card.featured .price-desc { color: rgba(255,255,255,0.55); }
+        .price-hr {
+            height: 1px;
+            background: var(--gray-mid);
+            margin-bottom: 1.5rem;
+        }
+        .price-card.featured .price-hr { background: rgba(255,255,255,0.12); }
+        .price-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+        .price-features li {
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .price-features li.inc::before {
+            content: '✓';
+            display: inline-block;
+            width: 20px; height: 20px; min-width: 20px;
+            background: var(--yellow);
+            color: var(--black);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            font-size: 0.6rem;
+            font-weight: 900;
+        }
+        .price-features li.exc {
+            color: var(--muted);
+            opacity: 0.5;
+        }
+        .price-features li.exc::before {
+            content: '×';
+            display: inline-block;
+            width: 20px; height: 20px; min-width: 20px;
+            background: var(--gray-mid);
+            color: var(--muted);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+        .price-card.featured .price-features li { color: rgba(255,255,255,0.85); }
+        .price-card.featured .price-features li.exc { color: rgba(255,255,255,0.3); opacity: 1; }
+        .price-card.featured .price-features li.exc::before {
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.35);
+        }
+
+        .btn-price {
+            display: block;
+            text-align: center;
+            padding: 0.875rem;
+            border-radius: 100px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 2px solid;
+            transition: background 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+        }
+        .btn-price-border {
+            border-color: var(--black);
+            color: var(--black);
+            background: transparent;
+        }
+        .btn-price-border:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+        .btn-price-yellow {
+            border-color: var(--yellow);
+            background: var(--yellow);
+            color: var(--black);
+        }
+        .btn-price-yellow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(255,224,51,0.5);
+        }
+
+        .pricing-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+        .pricing-note a {
+            color: var(--black);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* ────────────────────────────────────
+           CONTACT
+        ──────────────────────────────────── */
+        #contact {
+            background: var(--black);
+            padding: 8rem 5%;
+        }
+        .contact-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        /* Left */
+        .contact-left h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.18;
+            letter-spacing: -0.022em;
+            margin-bottom: 1.25rem;
+        }
+        .contact-left h2 span { color: var(--yellow); }
+        .contact-left p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.97rem;
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+        }
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            color: rgba(255,255,255,0.65);
+            font-size: 0.88rem;
+        }
+        .c-icon {
+            width: 40px; height: 40px;
+            background: rgba(255,224,51,0.1);
+            border: 1px solid rgba(255,224,51,0.2);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .frow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .fgroup {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .fgroup label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: rgba(255,255,255,0.5);
+        }
+        .fgroup input,
+        .fgroup textarea,
+        .fgroup select {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-sm);
+            padding: 0.875rem 1rem;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.93rem;
+            outline: none;
+            width: 100%;
+            transition: border-color 0.25s, background 0.25s;
+        }
+        .fgroup input::placeholder,
+        .fgroup textarea::placeholder { color: rgba(255,255,255,0.2); }
+        .fgroup input:focus,
+        .fgroup textarea:focus,
+        .fgroup select:focus {
+            border-color: var(--yellow);
+            background: rgba(255,224,51,0.05);
+        }
+        .fgroup select option {
+            background: var(--black-soft);
+            color: var(--white);
+        }
+        .fgroup textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+        .btn-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: var(--yellow);
+            color: var(--black);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(255,224,51,0.45);
+        }
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--yellow);
+            font-size: 1.1rem;
+            font-weight: 500;
+            background: rgba(255,224,51,0.08);
+            border: 1px solid rgba(255,224,51,0.2);
+            border-radius: var(--radius);
+        }
+
+        /* ────────────────────────────────────
+           FOOTER
+        ──────────────────────────────────── */
+        footer {
+            background: var(--yellow);
+            padding: 2.75rem 5%;
+        }
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .footer-logo img { height: 48px; width: auto; }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        .footer-links a {
+            color: var(--black);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+        .footer-links a:hover { opacity: 0.55; }
+        .social-links {
+            display: flex;
+            gap: 0.6rem;
+        }
+        .social-link {
+            width: 38px; height: 38px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 0.95rem;
+            transition: background 0.25s, color 0.25s, transform 0.25s;
+        }
+        .social-link:hover {
+            background: var(--black);
+            color: var(--yellow);
+            transform: translateY(-3px);
+        }
+        .social-link svg { display: block; }
+        .footer-copy {
+            width: 100%;
+            text-align: center;
+            padding-top: 1.5rem;
+            margin-top: 0.25rem;
+            border-top: 1px solid rgba(0,0,0,0.12);
+            font-size: 0.78rem;
+            color: rgba(0,0,0,0.45);
+        }
+
+        /* ────────────────────────────────────
+           SCROLL REVEAL
+        ──────────────────────────────────── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+        }
+        .reveal.visible { opacity: 1; transform: none; }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* ────────────────────────────────────
+           RESPONSIVE
+        ──────────────────────────────────── */
+        @media (max-width: 960px) {
+            #hero { grid-template-columns: 1fr; text-align: center; padding-top: 6rem; }
+            .hero-sub { margin-inline: auto; }
+            .hero-actions { justify-content: center; }
+            .hero-visual { order: -1; }
+            .hero-logo-ring { width: min(260px, 70%); }
+            .hero-stats { justify-content: center; }
+
+            .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+            .about-img-wrap { max-width: 380px; margin: 0 auto; }
+
+            .services-grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+
+            .pricing-grid, .pricing-grid-bottom { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+            .price-card.featured { transform: none; }
+            .price-card.featured:hover { transform: translateY(-6px); }
+
+            .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+            .frow { grid-template-columns: 1fr; }
+
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+        }
+
+        @media (max-width: 600px) {
+            #hero, #about, #services, #pricing, #contact { padding-inline: 1.25rem; }
+            footer { padding-inline: 1.25rem; }
+            .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+            .footer-links { flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#about"    onclick="closeMobile()">About</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#pricing"  onclick="closeMobile()">Pricing</a>
+    <a href="#contact"  onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+    <a href="#hero" class="nav-logo">
+        <img src="brand/happy social marketing.png" alt="Happy Social Marketing">
+    </a>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact" class="nav-cta">Get Started</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-bg-glow"></div>
+
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Social Media Marketing
+        </div>
+        <h1 class="hero-heading">
+            Social media that makes your business <em>shine.</em>
+        </h1>
+        <p class="hero-sub">
+            Done-for-you social media marketing that drives real results. Meta ads, email campaigns, and scroll-stopping content — handled by Emma, so you can focus on what you love.
+        </p>
+        <div class="hero-actions">
+            <a href="#contact" class="btn-primary">
+                Let's Work Together
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#services" class="btn-outline">See Services</a>
+        </div>
+        <div class="hero-stats">
+            <div>
+                <span class="hero-stat-num">50+</span>
+                <span class="hero-stat-label">Happy Clients</span>
+            </div>
+            <div>
+                <span class="hero-stat-num">3×</span>
+                <span class="hero-stat-label">Avg. Ad ROI</span>
+            </div>
+            <div>
+                <span class="hero-stat-num">5★</span>
+                <span class="hero-stat-label">Rated</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-logo-ring">
+            <img src="brand/happy social marketing.png" alt="Happy Social Marketing">
+        </div>
+    </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+    <div class="about-inner">
+        <div class="about-img-wrap reveal">
+            <div class="about-img-frame">
+                <img src="brand/emma picture.jpg" alt="Emma — Happy Social Marketing">
+            </div>
+            <div class="about-blob"></div>
+        </div>
+
+        <div>
+            <div class="chip reveal">👋 Meet Emma</div>
+            <h2 class="section-h2 reveal delay-1">
+                Your dedicated social media <em>expert</em>
+            </h2>
+            <p class="body-text reveal delay-2">
+                Hi, I'm Emma! I started Happy Social Marketing because I genuinely believe every small business deserves a brilliant online presence — without the agency price tag or the stress of doing it all yourself.
+            </p>
+            <p class="body-text reveal delay-2">
+                I specialise in creating content that actually connects, running profitable Meta ad campaigns, and building email strategies that keep your audience engaged and coming back for more.
+            </p>
+            <ul class="check-list reveal delay-3">
+                <li>Certified Meta Ads specialist</li>
+                <li>Email marketing &amp; automation</li>
+                <li>Content creation &amp; brand storytelling</li>
+                <li>Transparent reporting &amp; real results</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+    <div class="sec-header">
+        <div class="sec-tag reveal">What I Offer</div>
+        <h2 class="sec-h2 reveal delay-1">Services built to grow your business</h2>
+        <p class="sec-sub reveal delay-2">Everything you need to build a powerful online presence — done for you, with care.</p>
+    </div>
+
+    <div class="services-grid">
+        <!-- Meta Ads -->
+        <div class="svc-card reveal">
+            <div class="svc-icon">🎯</div>
+            <h3 class="svc-title">Meta Ads</h3>
+            <p class="svc-desc">High-converting Facebook &amp; Instagram campaigns that reach your ideal customers and generate real, measurable leads.</p>
+            <ul class="svc-features">
+                <li>Campaign strategy &amp; setup</li>
+                <li>Audience research &amp; targeting</li>
+                <li>Ad creative &amp; copywriting</li>
+                <li>Ongoing optimisation &amp; reporting</li>
+            </ul>
+        </div>
+
+        <!-- Email Marketing -->
+        <div class="svc-card reveal delay-1">
+            <div class="svc-icon">📧</div>
+            <h3 class="svc-title">Email Marketing</h3>
+            <p class="svc-desc">Nurture your audience and drive repeat business with beautifully crafted email campaigns and smart automated sequences.</p>
+            <ul class="svc-features">
+                <li>Email strategy &amp; planning</li>
+                <li>Newsletter design &amp; copy</li>
+                <li>Automated welcome sequences</li>
+                <li>List growth &amp; segmentation</li>
+            </ul>
+        </div>
+
+        <!-- Social Posts -->
+        <div class="svc-card reveal delay-2">
+            <div class="svc-icon">✨</div>
+            <h3 class="svc-title">Social Posts</h3>
+            <p class="svc-desc">Consistent, on-brand content that grows your following, builds community, and keeps you front of mind every single day.</p>
+            <ul class="svc-features">
+                <li>Custom graphics &amp; captions</li>
+                <li>Content calendar planning</li>
+                <li>Instagram, Facebook &amp; more</li>
+                <li>Hashtag strategy &amp; scheduling</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section id="pricing">
+    <div class="sec-header">
+        <div class="sec-tag reveal">Pricing</div>
+        <h2 class="sec-h2 reveal delay-1">Simple, transparent pricing</h2>
+        <p class="sec-sub reveal delay-2">No hidden fees. No long contracts. Or save £500/month with the Complete Marketing Suite.</p>
+    </div>
+
+    <div class="pricing-grid">
+        <!-- Email Engagement Essentials -->
+        <div class="price-card reveal">
+            <div class="price-tier">Email Marketing</div>
+            <div class="price-name">Email Engagement Essentials</div>
+            <div class="price-row">
+                <span class="price-sym">£</span>
+                <span class="price-num">500</span>
+            </div>
+            <div class="price-period">per month</div>
+            <p class="price-desc">Unlock the potential of your existing customer base with a comprehensive email strategy that captivates and converts.</p>
+            <div class="price-hr"></div>
+            <ul class="price-features">
+                <li class="inc">Visually appealing branded emails</li>
+                <li class="inc">A/B testing of subject lines</li>
+                <li class="inc">Curated content &amp; product features</li>
+                <li class="inc">Campaign scheduling &amp; sending</li>
+                <li class="inc">Performance analysis &amp; reporting</li>
+                <li class="inc">2–3 emails per week + flows</li>
+            </ul>
+            <a href="#contact" class="btn-price btn-price-border">Get Started</a>
+        </div>
+
+        <!-- Organic Social Media Boost -->
+        <div class="price-card reveal delay-1">
+            <div class="price-tier">Social Media</div>
+            <div class="price-name">Organic Social Media Boost</div>
+            <div class="price-row">
+                <span class="price-sym">£</span>
+                <span class="price-num">500</span>
+            </div>
+            <div class="price-period">per month</div>
+            <p class="price-desc">Enhance your online presence with expertly crafted posts designed to engage and grow your audience.</p>
+            <div class="price-hr"></div>
+            <ul class="price-features">
+                <li class="inc">Strategic content calendar</li>
+                <li class="inc">Engaging visuals &amp; captions</li>
+                <li class="inc">Facebook &amp; Instagram coverage</li>
+                <li class="inc">Story &amp; reel content</li>
+                <li class="inc">Analytics review &amp; strategy</li>
+                <li class="inc">Min. 3 posts/week + daily stories</li>
+            </ul>
+            <a href="#contact" class="btn-price btn-price-border">Get Started</a>
+        </div>
+
+        <!-- META Advertising Mastery -->
+        <div class="price-card reveal delay-2">
+            <div class="price-tier">Paid Advertising</div>
+            <div class="price-name">META Advertising Mastery</div>
+            <div class="price-row">
+                <span class="price-sym">£</span>
+                <span class="price-num">1,000</span>
+            </div>
+            <div class="price-period">per month</div>
+            <p class="price-desc">Maximise your reach through targeted META ads tailored to your specific audience for maximum ROI.</p>
+            <div class="price-hr"></div>
+            <ul class="price-features">
+                <li class="inc">Customer persona research</li>
+                <li class="inc">Eye-catching ad creative &amp; copy</li>
+                <li class="inc">Video advice &amp; script writing</li>
+                <li class="inc">Ad budget &amp; bidding management</li>
+                <li class="inc">Ongoing testing &amp; refinement</li>
+                <li class="inc">In-depth reporting &amp; analysis</li>
+            </ul>
+            <a href="#contact" class="btn-price btn-price-border">Get Started</a>
+        </div>
+    </div>
+
+    <div class="pricing-grid-bottom">
+        <!-- Email Flows Setup -->
+        <div class="price-card reveal">
+            <div class="price-badge" style="background:var(--gray); color:var(--black);">One-Off Fee</div>
+            <div class="price-tier">Setup Service</div>
+            <div class="price-name">Email Flows Setup</div>
+            <div class="price-row">
+                <span class="price-sym">£</span>
+                <span class="price-num">500</span>
+            </div>
+            <div class="price-period">one-off fee · Klaviyo / Mailchimp</div>
+            <p class="price-desc">Drive engagement and conversions with expertly crafted email flows designed to nurture your audience automatically.</p>
+            <div class="price-hr"></div>
+            <ul class="price-features">
+                <li class="inc">Comprehensive audience segmentation</li>
+                <li class="inc">Engaging email copy &amp; design</li>
+                <li class="inc">Brand-aligned design templates</li>
+                <li class="inc">Strategic automation setup</li>
+                <li class="inc">A/B testing &amp; optimisation</li>
+                <li class="inc">Performance metrics &amp; reporting</li>
+            </ul>
+            <a href="#contact" class="btn-price btn-price-border">Get Started</a>
+        </div>
+
+        <!-- Complete Marketing Suite (featured) -->
+        <div class="price-card featured reveal delay-1">
+            <div class="price-badge">Best Value</div>
+            <div class="price-tier">All-In-One</div>
+            <div class="price-name">Complete Marketing Suite</div>
+            <div class="price-row">
+                <span class="price-sym">£</span>
+                <span class="price-num">1,500</span>
+            </div>
+            <div class="price-period">per month</div>
+            <p class="price-desc" style="color:rgba(255,255,255,0.6);">Saving £500/month vs. individual packages — plus free Email Flows setup included.</p>
+            <div class="price-hr"></div>
+            <ul class="price-features">
+                <li class="inc">Everything in Email Engagement Essentials</li>
+                <li class="inc">Everything in Organic Social Media Boost</li>
+                <li class="inc">Everything in META Advertising Mastery</li>
+                <li class="inc">Integrated cross-platform strategy</li>
+                <li class="inc">Customised monthly reports</li>
+                <li class="inc">Regular strategy sessions</li>
+                <li class="inc">Priority support</li>
+                <li class="inc">Free Email Flows setup (worth £500)</li>
+            </ul>
+            <a href="#contact" class="btn-price btn-price-yellow">Get Started</a>
+        </div>
+    </div>
+
+    <p class="pricing-note">
+        Not sure which package suits you? <a href="#contact">Let's have a chat →</a>
+    </p>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+    <div class="contact-inner">
+        <div class="contact-left">
+            <h2 class="reveal">
+                Ready to grow your <span>social presence?</span>
+            </h2>
+            <p class="reveal delay-1">
+                Drop me a message and I'll get back to you within 24 hours. Whether you're ready to start or just want to ask a question — I'd love to hear from you!
+            </p>
+            <div class="contact-methods reveal delay-2">
+                <div class="contact-method">
+                    <div class="c-icon">📧</div>
+                    hello@happysocialmarketing.co.uk
+                </div>
+                <div class="contact-method">
+                    <div class="c-icon">🌐</div>
+                    happysocialmarketing.co.uk
+                </div>
+                <div class="contact-method">
+                    <div class="c-icon">🕒</div>
+                    Mon–Fri, 9am–5pm GMT
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <form class="contact-form reveal" id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="frow">
+                    <div class="fgroup">
+                        <label for="firstName">First Name</label>
+                        <input id="firstName" type="text" name="firstName" placeholder="Jane" required>
+                    </div>
+                    <div class="fgroup">
+                        <label for="lastName">Last Name</label>
+                        <input id="lastName" type="text" name="lastName" placeholder="Smith">
+                    </div>
+                </div>
+                <div class="fgroup">
+                    <label for="email">Email Address</label>
+                    <input id="email" type="email" name="email" placeholder="jane@yourbusiness.com" required>
+                </div>
+                <div class="fgroup">
+                    <label for="service">I'm interested in…</label>
+                    <select id="service" name="service">
+                        <option value="">Select a service</option>
+                        <option value="social">Social Posts</option>
+                        <option value="email">Email Marketing</option>
+                        <option value="ads">Meta Ads</option>
+                        <option value="full">Full Service Package</option>
+                        <option value="chat">Just a chat!</option>
+                    </select>
+                </div>
+                <div class="fgroup">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Tell me about your business and what you're looking for…" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    Send Message
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+                <div class="form-success" id="formSuccess">
+                    🎉 Thanks! I'll be in touch within 24 hours.
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-logo">
+            <img src="brand/happy social marketing.png" alt="Happy Social Marketing">
+        </div>
+        <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+        </div>
+        <div class="footer-copy">
+            © 2025 Happy Social Marketing · Made with ☀️ by Emma · United Kingdom
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Nav scroll
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Mobile menu
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburger  = document.getElementById('hamburger');
+
+    function toggleMobile() {
+        const open = mobileMenu.classList.toggle('open');
+        hamburger.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+    }
+    function closeMobile() {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Form
+    function handleSubmit(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('.btn-submit');
+        btn.textContent = 'Sending…';
+        btn.disabled = true;
+        setTimeout(() => {
+            e.target.style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+        }, 1000);
+    }
+</script>
+</body>
+</html>
